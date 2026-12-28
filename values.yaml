@@ -142,14 +142,14 @@ autoscaling:
   # targetMemoryUtilizationPercentage: 80
 
 # Additional volumes on the output Deployment definition.
-volumes: []
+volumes: [{name: html, configMap: {name: my-portfolio-html}}]
 # - name: foo
 #   secret:
 #     secretName: mysecret
 #     optional: false
 
 # Additional volumeMounts on the output Deployment definition.
-volumeMounts: []
+volumeMounts: [{name: html, mountPath: /usr/share/nginx/html}]
 # - name: foo
 #   mountPath: "/etc/foo"
 #   readOnly: true
@@ -160,12 +160,3 @@ tolerations: []
 
 affinity: {}
 
-volumeMounts:
-    - name: html
-    mountPath: /usr/share/nginx/html
-volumes:
-    - name: html
-    configMap:
-      name: my-portfolio-html
-volumeMounts: [{name: html, mountPath: /usr/share/nginx/html}]
-volumes: [{name: html, configMap: {name: my-portfolio-html}}]
